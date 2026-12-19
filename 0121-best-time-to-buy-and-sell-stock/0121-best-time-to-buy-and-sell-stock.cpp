@@ -2,14 +2,24 @@ class Solution {
 public:
     int maxProfit(vector<int>& prices) {
         int n=prices.size();
-        int minprice=INT_MAX;
-        int maxdiff=0;
-        for(int i=0;i<n;i++){
-            if(prices[i]<minprice){
-                minprice=prices[i];
+        int i=0;
+        int max_profit=0;
+
+        for(int j=i+1;j<n;j++)
+        {
+            int profit=prices[j]-prices[i];
+            if(profit<0)
+            {
+                profit=0;
             }
-            maxdiff=max(maxdiff,prices[i]-minprice);
+
+            max_profit=std::max(max_profit,profit);
+
+            if(prices[j]<prices[i])
+            {
+            i=j;
+            }
         }
-        return maxdiff;
+        return max_profit;
     }
 };
